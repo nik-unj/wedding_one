@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { useInvitation } from '../context/InvitationContext';
 import { useCountdown } from '../lib/hooks';
-import { fmt, longDate, pad } from '../lib/dates';
+import { fmt, pad } from '../lib/dates';
 import { Container, Section, SectionHeading } from './ui/Section';
 import { Reveal, EASE } from './ui/Reveal';
 import { CornerFrame } from './ui/Ornaments';
@@ -90,7 +90,7 @@ export function Countdown() {
 
         <Reveal delay={0.15} className="mt-8 text-center sm:mt-10">
           <p className="text-balance font-display text-lg italic text-fg-soft sm:text-xl">
-            {longDate(when, inv.timeZone)} · {fmt(when, inv.timeZone, { hour: 'numeric', minute: '2-digit', hour12: true }, 'en-US')} · {inv.hero.city}
+            {fmt(when, inv.timeZone, { month: 'long' }, 'en-GB')} {fmt(when, inv.timeZone, { year: 'numeric' }, 'en-GB')} · {inv.hero.city}
           </p>
         </Reveal>
       </Container>

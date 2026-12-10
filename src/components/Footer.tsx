@@ -76,9 +76,8 @@ export function Footer() {
         </Reveal>
 
         <p className="mt-6 text-[0.68rem] uppercase tracking-[0.28em] text-on-deep-soft/80">
-          {inv.couple.monogram} · {new Date(inv.weddingDate).getFullYear()}
-        </p>
+          Made with ❤️ by Nikunj Agrawal</p>
       </div>
-    </footer>
+    </footer >
   );
 }

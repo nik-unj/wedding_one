@@ -3,7 +3,7 @@ import { m } from 'motion/react';
 import { MailOpen } from 'lucide-react';
 import { useInvitation } from '../context/InvitationContext';
 import { useBodyScrollLock } from '../lib/hooks';
-import { dayNum, fmt } from '../lib/dates';
+import { fmt } from '../lib/dates';
 import { CornerFrame, Mandala } from './ui/Ornaments';
 import { HeroPicture } from './ui/HeroPicture';
 import { TextReveal } from './ui/TextReveal';
@@ -66,8 +66,7 @@ export function OpeningExperience() {
 
   const opening = phase === 'opening';
   const d = new Date(inv.weddingDate);
-  const month = fmt(d, inv.timeZone, { month: 'long' }, 'en-GB');
-  const year = fmt(d, inv.timeZone, { year: 'numeric' }, 'en-GB');
+  const when = `${fmt(d, inv.timeZone, { month: 'long' }, 'en-GB')} ${fmt(d, inv.timeZone, { year: 'numeric' }, 'en-GB')}`;
 
   return (
     <div
@@ -99,6 +98,13 @@ export function OpeningExperience() {
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, ease: EASE }}
           >
+            <img
+              src="/images/ganesha.webp"
+              alt="Lord Ganesha"
+              width={840}
+              height={561}
+              className="mb-2 h-auto w-[10.5rem] sm:mb-3 sm:w-[13rem]"
+            />
             <p lang="hi" className="font-deva text-[clamp(1.2rem,4.4vw,1.9rem)] text-gold-light">
               {inv.hero.blessing}
             </p>
@@ -127,22 +133,14 @@ export function OpeningExperience() {
               are getting married
             </m.p>
 
-            <m.div
-              className="mt-4 flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 font-display text-[clamp(0.95rem,4.2vw,1.65rem)] uppercase tracking-[0.14em] sm:mt-6 sm:gap-x-3 sm:tracking-[0.2em]"
+            <m.p
+              className="mt-4 font-display text-[clamp(0.95rem,4.2vw,1.65rem)] tracking-[0.14em] sm:mt-6 sm:tracking-[0.2em]"
               initial={{ opacity: 0 }}
               animate={ready ? { opacity: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.5 }}
             >
-              <span>{dayNum(d, inv.timeZone)}</span>
-              <span className="text-gold-light/80" aria-hidden="true">
-                ·
-              </span>
-              <span>{month}</span>
-              <span className="text-gold-light/80" aria-hidden="true">
-                ·
-              </span>
-              <span>{year}</span>
-            </m.div>
+              {when}
+            </m.p>
             <p className="eyebrow mt-2 !text-on-deep-soft">{inv.hero.city}</p>
 
             <m.div

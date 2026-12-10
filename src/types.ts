@@ -39,9 +39,10 @@ export interface WeddingEvent {
    * for example "रात्रिबेला".
    */
   timeNote?: string;
+  /** What to wear, for example "Traditional morning wear". */
   dressCode: string;
-  /** Optional colour swatches that illustrate the dress code. */
-  dressPalette?: string[];
+  /** Named colours for the celebration, for example "Ivory, gold and sage". */
+  colours: string;
   image: ImageAsset;
 }
 

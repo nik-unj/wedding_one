@@ -2,7 +2,7 @@ import { type ReactNode } from 'react';
 import { m } from 'motion/react';
 import { MapPin } from 'lucide-react';
 import { useInvitation } from '../context/InvitationContext';
-import { dayNum, fmt, weekday } from '../lib/dates';
+import { fmt } from '../lib/dates';
 import { Divider, Mandala } from './ui/Ornaments';
 import { HeroPicture } from './ui/HeroPicture';
 import { Particles } from './ui/Particles';
@@ -74,17 +74,8 @@ export function HeroSection() {
         </Enter>
 
         <Enter show={opened} delay={0.75} className="mt-6 max-w-full sm:mt-8">
-          <p className="eyebrow !text-on-deep-soft">{weekday(d, tz)}</p>
-          <p className="mt-3 flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 font-display text-[clamp(1.35rem,5.4vw,3.2rem)] font-light uppercase leading-none tracking-[0.12em] sm:gap-x-6 sm:tracking-[0.16em]">
-            <span>{dayNum(d, tz)}</span>
-            <span className="text-gold-light/75" aria-hidden="true">
-              ·
-            </span>
-            <span>{fmt(d, tz, { month: 'long' }, 'en-GB')}</span>
-            <span className="text-gold-light/75" aria-hidden="true">
-              ·
-            </span>
-            <span>{fmt(d, tz, { year: 'numeric' }, 'en-GB')}</span>
+          <p className="font-display text-[clamp(1.35rem,5.4vw,3.2rem)] font-light leading-none tracking-[0.12em] sm:tracking-[0.16em]">
+            {fmt(d, tz, { month: 'long' }, 'en-GB')} {fmt(d, tz, { year: 'numeric' }, 'en-GB')}
           </p>
         </Enter>
 

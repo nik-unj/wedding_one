@@ -38,11 +38,13 @@ export const monthShort = (d: Date | string, tz: string) =>
 
 export const dayNum = (d: Date | string, tz: string) => fmt(d, tz, { day: '2-digit' }, 'en-GB');
 
-/** "4:00 PM" */
+/** "4:00 p.m." */
 export const timeLabel = (d: Date, tz: string) =>
-  fmt(d, tz, { hour: 'numeric', minute: '2-digit', hour12: true }, 'en-US');
+  fmt(d, tz, { hour: 'numeric', minute: '2-digit', hour12: true }, 'en-US')
+    .replace(/\s*AM$/i, ' a.m.')
+    .replace(/\s*PM$/i, ' p.m.');
 
-/** "4:00 PM – 8:00 PM", a start time, or a phrase such as रात्रिबेला. */
+/** "4:00 p.m. – 8:00 p.m.", a start time, or a phrase such as रात्रिबेला. */
 export function timeRange(ev: WeddingEvent, tz: string, offset: string): string {
   if (ev.timeNote) return ev.timeNote;
   const { start, end } = eventRange(ev, offset);

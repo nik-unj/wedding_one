@@ -64,27 +64,29 @@ export function EventCard({ event, day, index }: Props) {
             >
               {event.name}
             </h3>
-            <p className="script mt-3 text-[clamp(1.45rem,4vw,1.8rem)] text-accent">{dateLine}</p>
-            <p
-              className={cn(
-                'mt-1 text-lg tracking-wide text-fg',
-                event.timeNote ? 'font-deva' : 'font-display',
-              )}
-              lang={event.timeNote ? 'hi' : undefined}
-            >
-              {timeRange(event, tz, inv.utcOffset)}
+            <p className="mt-4 flex flex-wrap items-baseline font-display text-[1.05rem] leading-none tracking-[0.01em] text-fg sm:text-[1.15rem]">
+              <span>{weekday(when, tz)}</span>
+              <span className="mx-2.5 text-[1.35rem] leading-none text-gold" aria-hidden="true">
+                ·
+              </span>
+              <span>{dateLine}</span>
+              <span className="mx-2.5 text-[1.35rem] leading-none text-gold" aria-hidden="true">
+                ·
+              </span>
+              <span className={cn(event.timeNote && 'font-deva')} lang={event.timeNote ? 'hi' : undefined}>
+                {timeRange(event, tz, inv.utcOffset)}
+              </span>
             </p>
-            <div className="mt-7 border-t border-line pt-7">
-              <p className="eyebrow">Attire</p>
-              <p className="mt-2 text-sm uppercase leading-relaxed tracking-[0.06em] text-fg sm:tracking-[0.08em]">{event.dressCode}</p>
-              {event.dressPalette && (
-                <ul className="mt-3 flex gap-2" aria-label="Suggested colour palette">
-                  {event.dressPalette.map((c) => (
-                    <li key={c} className="h-5 w-5 rounded-full border border-white/30" style={{ background: c }} />
-                  ))}
-                </ul>
-              )}
-            </div>
+            <dl className="mt-6 space-y-3 border-t border-line pt-5">
+              <div className="flex items-baseline gap-3">
+                <dt className="w-[4.6rem] shrink-0 text-[0.68rem] uppercase tracking-[0.16em] text-fg-soft">Dressing</dt>
+                <dd className="font-display text-lg leading-snug text-fg">{event.dressCode}</dd>
+              </div>
+              <div className="flex items-baseline gap-3">
+                <dt className="w-[4.6rem] shrink-0 text-[0.68rem] uppercase tracking-[0.16em] text-fg-soft">Colour</dt>
+                <dd className="font-display text-lg leading-snug text-fg">{event.colours}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </Reveal>
