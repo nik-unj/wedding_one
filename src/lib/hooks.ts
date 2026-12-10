@@ -14,21 +14,33 @@ export interface CountdownValue {
   elapsed: number;
 }
 
-export function useCountdown(target: string): CountdownValue {
+export function useCountdown(target: string, active = true): CountdownValue {
   const targetMs = useMemo(() => new Date(target).getTime(), [target]);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
+    if (!active) return;
     let id = 0;
+    let stopped = false;
     const tick = () => {
+      if (stopped || document.hidden) return;
       const t = Date.now();
       setNow(t);
       // re-align to the next whole second so the display never drifts
       id = window.setTimeout(tick, 1000 - (t % 1000) + 8);
     };
+    const onVis = () => {
+      window.clearTimeout(id);
+      if (!document.hidden) tick();
+    };
     tick();
-    return () => window.clearTimeout(id);
-  }, []);
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      stopped = true;
+      window.clearTimeout(id);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [active, targetMs]);
 
   const diff = Math.max(0, targetMs - now);
   const s = Math.floor(diff / 1000);
@@ -86,18 +98,6 @@ export function useEscape(handler: () => void, active = true) {
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
   }, [handler, active]);
-}
-
-/** Closes when clicking/tapping outside `ref`. */
-export function useClickOutside<T extends HTMLElement>(ref: React.RefObject<T | null>, onOut: () => void, active: boolean) {
-  useEffect(() => {
-    if (!active) return;
-    const on = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) onOut();
-    };
-    document.addEventListener('pointerdown', on);
-    return () => document.removeEventListener('pointerdown', on);
-  }, [ref, onOut, active]);
 }
 
 /* ───────────────────────────── music controller ───────────────────────────── */

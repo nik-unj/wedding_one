@@ -119,7 +119,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Photo viewer"
-          className="fixed inset-0 z-[120] flex flex-col bg-[#0b0507]/95 text-on-deep backdrop-blur-md"
+          className="fixed inset-0 z-[120] flex flex-col bg-[#0b0507] text-on-deep"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -171,7 +171,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                   type="button"
                   onClick={() => go(-1)}
                   aria-label="Previous photo"
-                  className="absolute left-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold/40 bg-black/30 text-on-deep backdrop-blur transition hover:border-gold-light hover:text-gold-light sm:left-6 sm:h-12 sm:w-12"
+                  className="absolute left-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold/40 bg-black/55 text-on-deep transition hover:border-gold-light hover:text-gold-light sm:left-6 sm:h-12 sm:w-12"
                 >
                   <ChevronLeft size={22} strokeWidth={1.4} />
                 </button>
@@ -179,7 +179,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Next photo"
-                  className="absolute right-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold/40 bg-black/30 text-on-deep backdrop-blur transition hover:border-gold-light hover:text-gold-light sm:right-6 sm:h-12 sm:w-12"
+                  className="absolute right-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold/40 bg-black/55 text-on-deep transition hover:border-gold-light hover:text-gold-light sm:right-6 sm:h-12 sm:w-12"
                 >
                   <ChevronRight size={22} strokeWidth={1.4} />
                 </button>

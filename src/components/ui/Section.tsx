@@ -24,7 +24,7 @@ export function Section({ id, tone = 'light', className, children, labelledBy, p
       className={cn(
         `tone-${tone} relative isolate overflow-x-clip bg-surface text-fg`,
         pattern && 'bg-pattern',
-        'scroll-mt-0 py-24 sm:py-32 lg:py-40',
+        'scroll-mt-20 py-16 sm:py-28 lg:py-36',
         className,
       )}
     >
@@ -50,7 +50,7 @@ interface HeadingProps {
 export function SectionHeading({ id, eyebrow, title, subtitle, align = 'center', className, noDivider }: HeadingProps) {
   const center = align === 'center';
   return (
-    <header className={cn('mb-14 sm:mb-20', center ? 'text-center' : 'text-left', className)}>
+    <header className={cn('mb-10 sm:mb-16', center ? 'text-center' : 'text-left', className)}>
       {eyebrow && (
         <Reveal>
           <p className="eyebrow mb-5">{eyebrow}</p>

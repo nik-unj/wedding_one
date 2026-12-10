@@ -62,62 +62,6 @@
   --pattern-opacity: 0.09;
 }
 
-/* ─────────────────────────────  THEME 2 · IVORY LUXURY  ───────────────────────────── */
-[data-theme='ivory'] {
-  --paper: #faf7f0;
-  --paper-2: #f0e9db;
-  --ink: #22201d;
-  --ink-soft: #66615a;
-  --deep: #1f1d1b;
-  --deep-2: #141312;
-  --on-deep: #f4eedf;
-  --on-deep-soft: #bdb5a3;
-  --gold: #b79a63;
-  --gold-light: #e6d3a8;
-  --gold-deep: #75602f;
-
-  --f-display: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
-  --f-script: 'Allura', 'Snell Roundhand', cursive;
-  --f-sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --name-scale: 0.78;
-  --name-tracking: 0.16em;
-  --name-weight: 400;
-  --arch: 0;
-  --r-btn: 0;
-  --r-card: 0;
-  --pattern: none;
-  --pattern-opacity: 0;
-}
-
-/* ─────────────────────────────  THEME 3 · EMERALD ROYALE  ───────────────────────────── */
-[data-theme='emerald'] {
-  --paper: #f6f1e3;
-  --paper-2: #ebe5d0;
-  --ink: #0f2a22;
-  --ink-soft: #4b6056;
-  --deep: #0b3b2e;
-  --deep-2: #06241c;
-  --on-deep: #f3ecd6;
-  --on-deep-soft: #b8c7b5;
-  --gold: #c2a15c;
-  --gold-light: #ead8a4;
-  --gold-deep: #6f5a21;
-
-  --f-display: 'Playfair Display', 'Georgia', serif;
-  --f-script: 'Parisienne', 'Snell Roundhand', cursive;
-  --f-sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --name-scale: 0.8;
-  --name-tracking: 0.1em;
-  --name-weight: 400;
-  --arch: 999px 999px 18px 18px;
-  --r-btn: 6px;
-  --r-card: 14px;
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d9bf7a' stroke-width='.7'%3E%3Cpath d='M36 6C48 18 48 30 36 42 24 30 24 18 36 6Z'/%3E%3Cpath d='M36 42C48 54 48 62 36 72M36 42C24 54 24 62 36 72'/%3E%3Cpath d='M0 36C6 30 12 30 18 36M54 36C60 30 66 30 72 36'/%3E%3C/g%3E%3C/svg%3E");
-  --pattern-opacity: 0.1;
-}
-
 /* ──────────────────────────────  SECTION TONES  ────────────────────────────── */
 .tone-light {
   --surface: var(--paper);
@@ -126,9 +70,10 @@
   --accent: var(--gold-deep);
   --card: color-mix(in srgb, var(--paper) 70%, white);
   --line: color-mix(in srgb, var(--gold) 45%, transparent);
-  --sh-1: var(--gold-deep);
-  --sh-2: var(--gold-light);
-  --sh-3: var(--gold);
+  /* Stay in the darker golds so large script type still clears the ivory paper. */
+  --sh-1: #5c3e12;
+  --sh-2: #7c5a22;
+  --sh-3: #6a4a18;
 }
 .tone-alt {
   --surface: var(--paper-2);
@@ -137,9 +82,9 @@
   --accent: var(--gold-deep);
   --card: color-mix(in srgb, var(--paper-2) 55%, white);
   --line: color-mix(in srgb, var(--gold) 50%, transparent);
-  --sh-1: var(--gold-deep);
-  --sh-2: var(--gold-light);
-  --sh-3: var(--gold);
+  --sh-1: #5c3e12;
+  --sh-2: #7c5a22;
+  --sh-3: #6a4a18;
 }
 .tone-dark {
   --surface: var(--deep);
@@ -314,6 +259,11 @@
   .btn:active {
     transform: scale(0.98);
   }
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.55;
+    transform: none;
+  }
   .btn-solid {
     color: var(--deep-2);
     background-image: linear-gradient(120deg, var(--gold-light), var(--gold) 55%, var(--gold-light));
@@ -376,10 +326,6 @@
     border-radius: var(--arch);
     pointer-events: none;
   }
-  [data-theme='ivory'] .arch-outline::before {
-    inset: 0.8rem -0.8rem -0.8rem 0.8rem;
-    z-index: -1;
-  }
 
   .glass {
     background: color-mix(in srgb, var(--deep-2) 62%, transparent);
@@ -395,48 +341,6 @@
     background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-light) 50%, var(--gold) 80%, transparent);
   }
 
-  .sr-only-focusable:not(:focus):not(:focus-within) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  /* form fields */
-  .field {
-    width: 100%;
-    min-height: 3rem;
-    padding: 0.8rem 1rem;
-    color: var(--fg);
-    background: color-mix(in srgb, var(--fg) 4%, transparent);
-    border: 1px solid var(--line);
-    border-radius: min(var(--r-card), 10px);
-    transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
-  }
-  .field::placeholder {
-    color: color-mix(in srgb, var(--fg-soft) 80%, transparent);
-  }
-  .field:hover {
-    border-color: var(--accent);
-  }
-  .field:focus-visible {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
-    background: color-mix(in srgb, var(--fg) 7%, transparent);
-  }
-  .field[aria-invalid='true'] {
-    border-color: #e0787a;
-  }
-  select.field {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8893b' stroke-width='1.5'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    padding-right: 2.5rem;
-  }
 }
 
 /* ──────────────────────────────  KEYFRAMES  ────────────────────────────── */
@@ -451,23 +355,6 @@
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-@keyframes ken-burns {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1.16) translate3d(-1%, -1%, 0);
   }
 }
 @keyframes eq {
@@ -486,14 +373,6 @@
   }
   50% {
     opacity: 1;
-  }
-}
-@keyframes blob-drift {
-  0% {
-    transform: translate3d(-6%, -4%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(8%, 6%, 0) scale(1.18);
   }
 }
 @keyframes ring-pulse {
@@ -515,24 +394,12 @@
     transform: translateY(100%);
   }
 }
-@keyframes sheen {
+@keyframes thread-draw {
   from {
-    transform: translateX(-120%) skewX(-18deg);
+    transform: scaleY(0);
   }
   to {
-    transform: translateX(260%) skewX(-18deg);
-  }
-}
-@keyframes digit-in {
-  from {
-    opacity: 0;
-    transform: translateY(40%);
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+    transform: scaleY(1);
   }
 }
 
@@ -542,22 +409,42 @@
 .animate-spin-slower {
   animation: spin-slow 220s linear infinite reverse;
 }
-.animate-float {
-  animation: float-y 7s ease-in-out infinite;
-}
-.animate-ken {
-  animation: ken-burns 26s ease-in-out infinite alternate;
-  will-change: transform;
-}
-.animate-blob {
-  animation: blob-drift 22s ease-in-out infinite alternate;
-  will-change: transform;
-}
 .animate-soft-pulse {
   animation: soft-pulse 3.6s ease-in-out infinite;
 }
-.animate-digit {
-  animation: digit-in 0.7s var(--ease-cine) both;
+
+/* Gold timeline that draws as its section crosses the viewport. Static if unsupported. */
+.thread-draw {
+  transform-origin: top center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .thread-draw {
+      animation: thread-draw linear both;
+      animation-timeline: view();
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 80;
+  padding: 0.7rem 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ──────────────────────────────  REDUCED MOTION  ────────────────────────────── */
@@ -589,8 +476,28 @@
   .glass {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: color-mix(in srgb, var(--deep-2) 88%, transparent);
+    background: color-mix(in srgb, var(--deep-2) 92%, black);
   }
+  /* Continuous effects that keep a phone GPU busy for the whole visit. */
+  .text-shimmer,
+  .animate-spin-slow,
+  .animate-spin-slower {
+    animation: none;
+  }
+  .text-shimmer {
+    background-position: 40% 50%;
+  }
+}
+
+@media (max-height: 740px) {
+  .cover-names {
+    --name-cap: 2.7rem;
+  }
+}
+
+/* The cover sits on a bright photograph, so type needs a quiet shadow to stay readable. */
+.cover-names :is(p, .name-xl, .script) {
+  text-shadow: 0 2px 18px rgba(12, 3, 6, 0.72);
 }
 
 /* scrollbar polish (desktop) */

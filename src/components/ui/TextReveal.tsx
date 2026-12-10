@@ -20,8 +20,8 @@ const wordV: Variants = {
   shown: { y: '0%', opacity: 1 },
 };
 const charV: Variants = {
-  hidden: { y: '40%', opacity: 0, filter: 'blur(10px)' },
-  shown: { y: '0%', opacity: 1, filter: 'blur(0px)' },
+  hidden: { y: '40%', opacity: 0 },
+  shown: { y: '0%', opacity: 1 },
 };
 
 const tags = { h1: m.h1, h2: m.h2, h3: m.h3, p: m.p, span: m.span, div: m.div } as const;
@@ -69,7 +69,7 @@ export function TextReveal({
             <span key={`${word}-${wi}`} aria-hidden="true" className="inline-block whitespace-nowrap">
               {Array.from(word).map((ch, ci) => (
                 <span key={ci} className="inline-block">
-                  <m.span className={cn('inline-block', tokenClassName)} variants={charV} transition={{ duration: 1.4, ease: EASE }}>
+                  <m.span className={cn('inline-block', tokenClassName)} variants={charV} transition={{ duration: COMPACT ? 0.55 : 1.05, ease: EASE }}>
                     {ch}
                   </m.span>
                 </span>

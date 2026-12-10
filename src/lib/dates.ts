@@ -10,6 +10,7 @@ export function toInstant(date: string, time: string, offset: string): Date {
 /** Start/end of an event. An end time earlier than the start rolls to the next day. */
 export function eventRange(ev: WeddingEvent, offset: string): { start: Date; end: Date } {
   const start = toInstant(ev.date, ev.startTime, offset);
+  if (!ev.endTime) return { start, end: new Date(start.getTime() + 2 * 60 * 60 * 1000) };
   let end = toInstant(ev.date, ev.endTime, offset);
   if (end.getTime() <= start.getTime()) end = new Date(end.getTime() + 24 * 3600 * 1000);
   return { start, end };
@@ -41,8 +42,10 @@ export const dayNum = (d: Date | string, tz: string) => fmt(d, tz, { day: '2-dig
 export const timeLabel = (d: Date, tz: string) =>
   fmt(d, tz, { hour: 'numeric', minute: '2-digit', hour12: true }, 'en-US');
 
-/** "4:00 PM – 8:00 PM" */
+/** "4:00 PM – 8:00 PM", a start time, or a phrase such as रात्रिबेला. */
 export function timeRange(ev: WeddingEvent, tz: string, offset: string): string {
+  if (ev.timeNote) return ev.timeNote;
   const { start, end } = eventRange(ev, offset);
+  if (!ev.endTime) return timeLabel(start, tz);
   return `${timeLabel(start, tz)} – ${timeLabel(end, tz)}`;
 }

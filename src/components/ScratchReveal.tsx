@@ -304,7 +304,7 @@ export function ScratchReveal() {
   return (
     <Section id="reveal" tone="dark" labelledBy="reveal-title" pattern className="grain">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_45%,color-mix(in_srgb,var(--gold)_22%,transparent),transparent_62%)]" />
-      <Particles count={36} className="-z-10" />
+      <Particles desktopOnly count={18} className="-z-10" />
 
       <Container>
         <SectionHeading id="reveal-title" eyebrow="A little surprise" title="Something beautiful awaits…" subtitle="Run your finger across the gold to reveal the date." />
@@ -351,7 +351,7 @@ export function ScratchReveal() {
                 ].map((sp, i) => (
                   <m.span
                     key={i}
-                    className="pointer-events-none absolute z-10 text-gold"
+                    className="pointer-events-none absolute z-10 text-accent"
                     style={{ left: sp.l, top: sp.t }}
                     initial={{ opacity: 0, scale: 0, rotate: -30 }}
                     animate={{ opacity: [0, 1, 0.6, 1, 0], scale: [0, 1, 0.8, 1.1, 0], rotate: 20 }}
@@ -416,7 +416,7 @@ export function ScratchReveal() {
             <button
               type="button"
               onClick={reveal}
-              className="text-xs uppercase tracking-[0.28em] text-on-deep-soft underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
+              className="inline-flex min-h-11 items-center px-3 text-xs uppercase tracking-[0.22em] text-on-deep-soft underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
             >
               Or reveal it instantly
             </button>

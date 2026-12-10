@@ -1,5 +1,6 @@
 import { useCallback, useState, type CSSProperties } from 'react';
 import type { ImageAsset } from '../../types';
+import { toWebp } from '../../lib/images';
 import { cn } from '../../lib/cn';
 
 interface Props {
@@ -39,23 +40,32 @@ export function Img({ asset, sizes = '100vw', priority, className, style, alt }:
     );
   }
 
+  const jpgSet = asset.srcSm ? `${asset.srcSm} 640w, ${asset.src} ${asset.width}w` : undefined;
+  const webpSet = asset.srcSm ? `${toWebp(asset.srcSm)} 640w, ${toWebp(asset.src)} ${asset.width}w` : toWebp(asset.src);
+
   return (
-    <img
-      ref={ref}
-      src={asset.src}
-      srcSet={asset.srcSm ? `${asset.srcSm} 640w, ${asset.src} ${asset.width}w` : undefined}
-      sizes={asset.srcSm ? sizes : undefined}
-      alt={alt ?? asset.alt}
-      width={asset.width}
-      height={asset.height}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-      fetchPriority={priority ? 'high' : 'auto'}
-      draggable={false}
-      onLoad={() => setLoaded(true)}
-      onError={() => setFailed(true)}
-      className={cn('transition-opacity duration-500 ease-out md:duration-[1400ms]', loaded ? 'opacity-100' : 'opacity-0', className)}
-      style={style}
-    />
+    <picture>
+      <source type="image/webp" srcSet={webpSet} sizes={sizes} />
+      <img
+        ref={ref}
+        src={asset.src}
+        srcSet={jpgSet}
+        sizes={jpgSet ? sizes : undefined}
+        alt={alt ?? asset.alt}
+        width={asset.width}
+        height={asset.height}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
+        draggable={false}
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        className={cn(
+          priority ? 'opacity-100' : cn('transition-opacity duration-300', loaded ? 'opacity-100' : 'opacity-0'),
+          className,
+        )}
+        style={style}
+      />
+    </picture>
   );
 }

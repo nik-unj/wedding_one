@@ -21,7 +21,7 @@ export function EventCard({ event, day, index }: Props) {
   return (
     <article
       className={cn(
-        'relative pb-16 pl-12 last:pb-10 lg:w-[calc(50%-3.2rem)] lg:pb-24 lg:pl-0',
+        'relative min-w-0 pb-16 pl-12 last:pb-10 lg:w-[calc(50%-3.2rem)] lg:pb-24 lg:pl-0',
         right && 'lg:ml-auto',
       )}
       aria-labelledby={`event-${event.id}`}
@@ -45,7 +45,7 @@ export function EventCard({ event, day, index }: Props) {
               sizes="(min-width: 1024px) 36rem, (min-width: 640px) 80vw, 100vw"
               className="aspect-square w-full"
               from="bottom"
-              imgClassName="object-center transition-transform duration-[2500ms] ease-out hover:scale-105"
+              imgClassName="object-center md:transition-transform md:duration-700 md:ease-out md:hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-deep-2/80 to-transparent" />
             <p className="absolute bottom-4 left-5 text-[0.68rem] uppercase tracking-[0.34em] text-gold-light sm:bottom-5 sm:left-6">
@@ -60,31 +60,30 @@ export function EventCard({ event, day, index }: Props) {
           <div className="px-4 pb-6 pt-7 sm:px-7 sm:pb-8 sm:pt-8">
             <h3
               id={`event-${event.id}`}
-              className="font-display text-[clamp(2.1rem,6vw,2.8rem)] font-light uppercase leading-none tracking-[0.12em] text-fg"
+              className="font-display text-[clamp(1.85rem,7vw,2.8rem)] font-light uppercase leading-none tracking-[0.08em] text-fg sm:tracking-[0.12em]"
             >
               {event.name}
             </h3>
             <p className="script mt-3 text-[clamp(1.45rem,4vw,1.8rem)] text-accent">{dateLine}</p>
-            <p className="mt-1 font-display text-lg tracking-wide text-fg">{timeRange(event, tz, inv.utcOffset)}</p>
-            <p className="mt-5 text-fg-soft">{event.description}</p>
-
-            <div className="mt-7 grid gap-6 border-t border-line pt-7 sm:grid-cols-2">
-              {/* <div>
-                <p className="eyebrow">Venue</p>
-                <p className="mt-2 font-display text-xl leading-tight text-fg">{event.venue}</p>
-                <p className="mt-1 text-sm text-fg-soft">{event.address}</p>
-              </div> */}
-              <div>
-                <p className="eyebrow">Attire</p>
-                <p className="mt-2 text-sm uppercase leading-relaxed tracking-[0.08em] text-fg">{event.dressCode}</p>
-                {event.dressPalette && (
-                  <ul className="mt-3 flex gap-2" aria-label="Suggested colour palette">
-                    {event.dressPalette.map((c) => (
-                      <li key={c} className="h-4 w-4 rounded-full border border-white/25" style={{ background: c }} title={c} />
-                    ))}
-                  </ul>
-                )}
-              </div>
+            <p
+              className={cn(
+                'mt-1 text-lg tracking-wide text-fg',
+                event.timeNote ? 'font-deva' : 'font-display',
+              )}
+              lang={event.timeNote ? 'hi' : undefined}
+            >
+              {timeRange(event, tz, inv.utcOffset)}
+            </p>
+            <div className="mt-7 border-t border-line pt-7">
+              <p className="eyebrow">Attire</p>
+              <p className="mt-2 text-sm uppercase leading-relaxed tracking-[0.06em] text-fg sm:tracking-[0.08em]">{event.dressCode}</p>
+              {event.dressPalette && (
+                <ul className="mt-3 flex gap-2" aria-label="Suggested colour palette">
+                  {event.dressPalette.map((c) => (
+                    <li key={c} className="h-5 w-5 rounded-full border border-white/30" style={{ background: c }} />
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>

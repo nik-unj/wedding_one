@@ -25,25 +25,22 @@ const Tile = memo(function Tile({
       type="button"
       onClick={() => onOpen(index)}
       aria-label={`Open photo: ${photo.caption ?? photo.alt}`}
-      className={cn('group relative block w-full overflow-hidden text-left', featured && 'aspect-[16/10] sm:aspect-[21/9]')}
-      style={{ borderRadius: 'var(--r-card)' }}
+      className="group block w-full text-left"
     >
-      <RevealImage
-        asset={photo}
-        sizes={featured ? '(min-width: 1280px) 80rem, 100vw' : '(min-width: 1024px) 26rem, 50vw'}
-        className={featured ? 'h-full w-full' : 'w-full'}
-        imgClassName="transition-transform duration-[1800ms] ease-out group-hover:scale-[1.05]"
-        delay={(index % 3) * 0.12}
-        from={index % 2 ? 'bottom' : 'center'}
-      />
-      <span
-        className="pointer-events-none absolute inset-0 bg-linear-to-t from-deep-2/70 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100"
-        aria-hidden="true"
-      />
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-3 items-end justify-between gap-3 p-4 text-on-deep opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-        <span className="font-display text-lg italic">{photo.caption}</span>
-        <Expand size={16} strokeWidth={1.4} aria-hidden="true" className="shrink-0 text-gold-light" />
+      <span className={cn('relative block overflow-hidden', featured && 'aspect-[16/10] sm:aspect-[21/9]')} style={{ borderRadius: 'var(--r-card)' }}>
+        <RevealImage
+          asset={photo}
+          sizes={featured ? '(min-width: 1280px) 80rem, 100vw' : '(min-width: 1024px) 26rem, 50vw'}
+          className={featured ? 'h-full w-full' : 'w-full'}
+          imgClassName="md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-[1.03]"
+          delay={(index % 3) * 0.08}
+          from={index % 2 ? 'bottom' : 'center'}
+        />
+        <Expand size={16} strokeWidth={1.4} aria-hidden="true" className="absolute top-3 right-3 text-gold-light drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]" />
       </span>
+      {photo.caption && (
+        <span className="mt-2 block px-0.5 font-display text-[0.98rem] italic leading-snug text-fg-soft">{photo.caption}</span>
+      )}
     </button>
   );
 });

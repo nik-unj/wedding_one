@@ -1,12 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Invitation, ThemeId } from '../types';
-import { applyTheme, isThemeId } from '../data/themes';
+import { applyTheme } from '../data/themes';
 import { useMusic, type MusicController } from '../lib/hooks';
 
 interface Ctx {
   inv: Invitation;
   theme: ThemeId;
-  setTheme: (t: ThemeId) => void;
   opened: boolean;
   open: () => void;
   music: MusicController;
@@ -22,11 +21,6 @@ export const useInvitation = () => {
   return v;
 };
 
-const readInitialTheme = (fallback: ThemeId): ThemeId => {
-  const q = new URLSearchParams(window.location.search).get('theme');
-  return isThemeId(q) ? q : fallback;
-};
-
 const readGuest = (): string | null => {
   const g = new URLSearchParams(window.location.search).get('guest');
   if (!g) return null;
@@ -35,7 +29,7 @@ const readGuest = (): string | null => {
 };
 
 export function InvitationProvider({ inv, children }: { inv: Invitation; children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeId>(() => readInitialTheme(inv.theme));
+  const theme: ThemeId = 'royal';
   const [opened, setOpened] = useState(false);
   const music = useMusic(inv.music);
   const guest = useMemo(readGuest, []);
@@ -44,22 +38,21 @@ export function InvitationProvider({ inv, children }: { inv: Invitation; childre
     applyTheme(theme);
   }, [theme]);
 
-  const setTheme = useCallback((t: ThemeId) => {
-    setThemeState(t);
-    const u = new URL(window.location.href);
-    u.searchParams.set('theme', t);
-    window.history.replaceState(null, '', u);
-  }, []);
-
   const open = useCallback(() => setOpened(true), []);
 
   useEffect(() => {
-    document.title = `${inv.couple.displayName} · Wedding Invitation`;
-  }, [inv.couple.displayName]);
+    const when = new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: inv.timeZone,
+    }).format(new Date(inv.weddingDate));
+    document.title = `${inv.couple.displayName} · Wedding Invitation · ${when}`;
+  }, [inv.couple.displayName, inv.timeZone, inv.weddingDate]);
 
   const value = useMemo<Ctx>(
-    () => ({ inv, theme, setTheme, opened, open, music, guest }),
-    [inv, theme, setTheme, opened, open, music, guest],
+    () => ({ inv, theme, opened, open, music, guest }),
+    [inv, theme, opened, open, music, guest],
   );
 
   return <InvitationContext.Provider value={value}>{children}</InvitationContext.Provider>;

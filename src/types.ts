@@ -1,4 +1,4 @@
-export type ThemeId = 'royal' | 'ivory' | 'emerald';
+export type ThemeId = 'royal';
 
 export interface ImageAsset {
   /** Full-size image (used for lightbox / large screens). */
@@ -15,29 +15,14 @@ export interface Person {
   name: string;
   fullName: string;
   role: string; // "The Bride" | "The Groom"
-  /** "D/o." or "S/o." */
-  relation: string;
-  mother: string;
-  father: string;
-  city: string;
+  father?: string;
+  mother?: string;
+  grandfather?: string;
+  grandmother?: string;
+  city?: string;
   photo: ImageAsset;
   /** One-line personal note, shown under the name. */
   tagline?: string;
-}
-
-export interface FamilyMember {
-  name: string;
-  relation: string;
-  photo?: ImageAsset;
-}
-
-export interface Family {
-  title: string; // "Bride's Family"
-  surname: string; // "The Mehta Family"
-  father: string;
-  mother: string;
-  photo?: ImageAsset;
-  members: FamilyMember[];
 }
 
 export interface WeddingEvent {
@@ -45,36 +30,19 @@ export interface WeddingEvent {
   name: string;
   /** Local date at the venue, YYYY-MM-DD */
   date: string;
-  /** Local start time, HH:mm (24h) */
+  /** Local start time, HH:mm (24h). Used for ordering. */
   startTime: string;
   /** Local end time, HH:mm (24h). May be earlier than start => ends next day. */
-  endTime: string;
-  description: string;
-  venue: string;
-  address: string;
-  city: string;
-  mapsUrl: string;
-  /** Free-text query used for map embeds & directions. Falls back to venue + address. */
-  mapsQuery?: string;
+  endTime?: string;
+  /**
+   * Shown instead of the clock when the family gave a phrase rather than an hour,
+   * for example "रात्रिबेला".
+   */
+  timeNote?: string;
   dressCode: string;
   /** Optional colour swatches that illustrate the dress code. */
   dressPalette?: string[];
   image: ImageAsset;
-  calendarEnabled: boolean;
-}
-
-export interface StoryChapter {
-  id: string;
-  title: string;
-  kicker: string;
-  text: string;
-  image: ImageAsset;
-}
-
-export interface VenueNote {
-  title: string;
-  text: string;
-  icon: 'plane' | 'train' | 'car' | 'bed';
 }
 
 export interface Venue {
@@ -83,20 +51,6 @@ export interface Venue {
   city: string;
   mapsUrl: string;
   mapsQuery?: string;
-  notes?: VenueNote[];
-}
-
-export interface Wish {
-  id: string;
-  name: string;
-  message: string;
-  createdAt: number;
-}
-
-export interface SocialLink {
-  label: string;
-  href: string;
-  kind: 'instagram' | 'facebook' | 'youtube' | 'website' | 'email' | 'phone' | 'whatsapp';
 }
 
 export interface MusicConfig {
@@ -106,35 +60,21 @@ export interface MusicConfig {
   volume: number; // 0..1
 }
 
-export interface RsvpConfig {
-  enabled: boolean;
-  /** Last date to respond (display only) */
-  deadline: string;
-  /** Optional JSON endpoint (Formspree / Apps Script / your API). Receives a POST. */
-  endpoint?: string;
-  /** Optional WhatsApp number (digits, with country code) for a "confirm on WhatsApp" fallback. */
-  whatsapp?: string;
-  maxGuests: number;
-}
-
 export interface Invitation {
-  slug: string;
   couple: {
     /** Appears in titles, share text, etc. */
     displayName: string;
     monogram: string;
-    hashtag?: string;
   };
   bride: Person;
   groom: Person;
-  families: { bride: Family; groom: Family };
   /** Primary wedding moment, ISO string with offset. Drives the date display. */
   weddingDate: string;
   /** What the countdown ticks towards, ISO string with offset. */
   countdownDate: string;
   /** IANA timezone of the wedding */
   timeZone: string;
-  /** UTC offset of the wedding location e.g. +05:30 (used to build calendar entries) */
+  /** UTC offset of the wedding location e.g. +05:30 */
   utcOffset: string;
   hero: {
     blessing: string; // Devanagari
@@ -144,14 +84,9 @@ export interface Invitation {
     city: string;
     ogImage: string;
   };
-  story: { heading: string; subheading: string; chapters: StoryChapter[] };
   events: WeddingEvent[];
   gallery: (ImageAsset & { id: string; caption?: string })[];
   venue: Venue;
   music: MusicConfig;
-  rsvp: RsvpConfig;
-  wishes: Wish[];
   theme: ThemeId;
-  socialLinks: SocialLink[];
-  demo: { themeSwitcher: boolean };
 }

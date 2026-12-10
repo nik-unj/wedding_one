@@ -6,55 +6,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#2E0912" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="canonical" href="%VITE_SITE_URL%/" />
+  <link rel="canonical" href="%SITE_URL%/" />
 
-  <title>Kavita &amp; Yash · Wedding Invitation · 25 November 2026</title>
+  <title>Yash &amp; Kavita · Wedding Invitation · 3 February 2027</title>
   <meta name="description"
-    content="Together with their families, Kavita &amp; Yash invite you to celebrate their wedding on 25 November 2026 in Udaipur, Rajasthan." />
+    content="Yash Agrawal and Kavita Gupta invite you to their wedding on Wednesday, 3 February 2027 at Swarnam Hotel, Goa." />
 
   <!-- Open Graph / WhatsApp / social previews (image URLs must be absolute) -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Kavita &amp; Yash" />
-  <meta property="og:title" content="Kavita &amp; Yash · Wedding Invitation" />
+  <meta property="og:site_name" content="Yash &amp; Kavita" />
+  <meta property="og:title" content="Yash &amp; Kavita · Wedding Invitation" />
   <meta property="og:description"
-    content="You're invited to celebrate our wedding · 25 November 2026 · Udaipur, Rajasthan. Open your invitation." />
-  <meta property="og:url" content="%VITE_SITE_URL%/" />
-  <meta property="og:image" content="%VITE_SITE_URL%/images/og-image.jpg" />
+    content="You're invited to our wedding · Wednesday, 3 February 2027 · Swarnam Hotel, Goa. Open your invitation." />
+  <meta property="og:url" content="%SITE_URL%/" />
+  <meta property="og:image" content="%SITE_URL%/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt"
-    content="Kavita and Yash walking hand in hand through a palace courtyard at golden hour" />
+  <meta property="og:image:alt" content="Yash and Kavita, photographed together at golden hour" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kavita &amp; Yash · Wedding Invitation" />
-  <meta name="twitter:description" content="25 November 2026 · Udaipur, Rajasthan. Open your invitation." />
-  <meta name="twitter:image" content="%VITE_SITE_URL%/images/og-image.jpg" />
+  <meta name="twitter:title" content="Yash &amp; Kavita · Wedding Invitation" />
+  <meta name="twitter:description" content="Wednesday, 3 February 2027 · Swarnam Hotel, Goa. Open your invitation." />
+  <meta name="twitter:image" content="%SITE_URL%/images/og-image.jpg" />
 
-  <!-- Fonts: default theme is loaded here, other themes load on demand -->
+  <!-- Fonts load without blocking first paint. Devanagari is subset to the cover blessing. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link id="theme-fonts" rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Noto+Serif+Devanagari:wght@500;600&family=Pinyon+Script&display=swap" />
+  <link id="theme-fonts" rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" />
+  <link id="deva-fonts" rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500&text=%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%E0%A4%BE%E0%A4%AF%20%E0%A4%A8%E0%A4%AE%E0%A4%83%E0%A4%B0%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AC%E0%A5%87%E0%A4%B2%E0%A4%BE&display=swap" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" />
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500&text=%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%E0%A4%BE%E0%A4%AF%20%E0%A4%A8%E0%A4%AE%E0%A4%83%E0%A4%B0%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AC%E0%A5%87%E0%A4%B2%E0%A4%BE&display=swap" />
+  </noscript>
 
-  <!-- Preload the opening background for the device class -->
-  <link rel="preload" as="image" href="/images/hero-tall.jpg" media="(max-width: 767px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="/images/hero-wide.jpg" media="(min-width: 768px)" fetchpriority="high" />
+  <!-- Preload the opening photograph. WebP is what current phones actually decode. -->
+  <link rel="preload" as="image" href="/images/hero-tall.webp" type="image/webp" media="(max-width: 767px)"
+    fetchpriority="high" />
+  <link rel="preload" as="image" href="/images/hero-wide.webp" type="image/webp" media="(min-width: 768px)"
+    fetchpriority="high" />
 
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Event",
-        "name": "Wedding of Kavita & Yash",
-        "startDate": "2026-11-25T18:30:00+05:30",
-        "endDate": "2026-11-26T00:30:00+05:30",
+        "name": "Wedding of Yash Agrawal and Kavita Gupta",
+        "startDate": "2027-02-02T11:00:00+05:30",
+        "endDate": "2027-02-03T23:59:00+05:30",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
         "location": {
           "@type": "Place",
-          "name": "Chandra Vilas Palace",
-          "address": "Udaipur, Rajasthan, India"
+          "name": "Swarnam Hotel",
+          "address": "Corlim, Goa, India"
         },
-        "image": ["%VITE_SITE_URL%/images/og-image.jpg"],
-        "description": "Together with their families, Kavita & Yash invite you to celebrate their wedding."
+        "image": ["%SITE_URL%/images/og-image.jpg"],
+        "description": "Yash Agrawal and Kavita Gupta invite you to their wedding at Swarnam Hotel, Goa."
       }
     </script>
 </head>
@@ -63,7 +72,7 @@
   <div id="root"></div>
   <noscript>
     <p style="font-family: Georgia, serif; text-align: center; padding: 4rem 1rem">
-      Kavita &amp; Yash are getting married on 25 November 2026 in Udaipur, Rajasthan.
+      Yash Agrawal and Kavita Gupta are getting married on 3 February 2027 at Swarnam Hotel, Goa.
       Please enable JavaScript to view the full invitation.
     </p>
   </noscript>
