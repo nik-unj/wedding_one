@@ -81,8 +81,8 @@ export const invitation: Invitation = {
       name: 'Lagun',
       date: '2027-02-02',
       startTime: '11:00',
-      dressCode: 'Traditional morning wear',
-      colours: 'Ivory, gold and sage',
+      dressCode: 'Traditional wear',
+      colours: 'Any colour',
       image: img('event-lagun', 1024, 1024, 'A Ganesh sthapana with marigold garlands, a kalash and lit diyas'),
     },
     {
@@ -91,7 +91,7 @@ export const invitation: Invitation = {
       date: '2027-02-02',
       startTime: '17:00',
       dressCode: 'Comfortable clothes for the haldi',
-      colours: 'Yellow, ivory and white',
+      colours: 'Pastel blue',
       image: img('event-haldi', 1152, 864, 'Family members applying turmeric during the haldi ceremony as petals fall'),
     },
     {
@@ -100,7 +100,7 @@ export const invitation: Invitation = {
       date: '2027-02-02',
       startTime: '19:00',
       dressCode: 'Festive wear, easy to dance in',
-      colours: 'Magenta, gold and plum',
+      colours: 'Wine, black and dark tones',
       image: img('event-sangeet', 1152, 864, 'Guests dancing under magenta stage lights as golden confetti falls'),
     },
     {
@@ -162,10 +162,9 @@ export const invitation: Invitation = {
   },
 
   music: {
-    // Original evening raga written for this invitation: tanpura and a slow bansuri.
-    // Replace the file to use another recording. Leave `src` empty for the built-in score.
-    src: '/audio/evening-raga.m4a',
-    title: 'Evening raga',
+    // Background track. Leave `src` empty for the built-in score.
+    src: '/audio/song.mp3',
+    title: 'Song',
     volume: 0.42,
   },
 
