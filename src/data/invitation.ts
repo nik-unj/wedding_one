@@ -47,7 +47,7 @@ export const invitation: Invitation = {
     mother: 'Mrs. Shail Gupta',
     grandfather: 'Late Mr. Paltu Gupta',
     grandmother: 'Late Mrs. Sitali Gupta',
-    photo: img('bride', 864, 1152, 'Portrait of Kavita Gupta in a red and gold bridal lehenga'),
+    photo: img('bride', 900, 1200, 'Portrait of Kavita Gupta in a pink embroidered lehenga'),
   },
   groom: {
     name: 'Yash',
@@ -57,7 +57,7 @@ export const invitation: Invitation = {
     mother: 'Mrs. Renu Agrawal',
     grandfather: 'Late Mr. Govind Sharan Agrawal',
     grandmother: 'Late Mrs. Shankuntla Devi Agrawal',
-    photo: img('groom', 864, 1152, 'Portrait of Yash Agrawal in an ivory and gold sherwani'),
+    photo: img('groom', 766, 1024, 'Portrait of Yash Agrawal in an ivory sherwani and turban'),
   },
 
   weddingDate: '2027-02-03T19:00:00+05:30',
